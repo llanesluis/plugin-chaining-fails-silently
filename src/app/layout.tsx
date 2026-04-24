@@ -1,6 +1,17 @@
+/**
+ * Minimal repro: Prettier plugin chain `@ianvs/prettier-plugin-sort-imports` then
+ * `prettier-plugin-tailwindcss` (see `prettier.config.mjs`). Formatting this file
+ * should reorder imports per `importOrder` there.
+ *
+ * Regression: works with `prettier-plugin-tailwindcss@0.7.2`, fails silently on `0.7.3`.
+ *
+ * Note: Normal code format and classnames sorting work fine in all versions.
+ */
+
+import "@/app/styles/globals.css";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import { cn } from "@/lib/utils";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,11 +34,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={cn("h-full antialiased", geistSans.variable, geistMono.variable)}>
+      <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
 }
