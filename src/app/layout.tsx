@@ -1,9 +1,10 @@
 /**
  * Minimal repro: Prettier plugin chain `@ianvs/prettier-plugin-sort-imports` then
- * `prettier-plugin-tailwindcss` (see `prettier.config.mjs`). Formatting this file
- * should reorder imports per `importOrder` there.
+ * `prettier-plugin-tailwindcss` (see `prettier.config.mjs`).
  *
  * Regression: works with `prettier-plugin-tailwindcss@0.7.2`, fails silently on `0.7.3`.
+ *
+ * Goal: Formatting this file should correctly sort the imports below based on the `importOrder` in `prettier.config.mjs`.
  *
  * Note: Normal code format and classnames sorting work fine in all versions.
  */
